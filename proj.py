@@ -24,12 +24,20 @@ X=df[["area_name","property_type","bhk","bathrooms","balconies","area_sqft","age
 y=df["price_inr"]
 
 
-X_train,X_test,Y_train,Y_test=train_test_split(X,y,test_size=0.2,random_state=42)
+X_train, X_test, Y_train, Y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
 
+@st.cache_resource
+def train_model():
+    model = RandomForestRegressor(
+        n_estimators=100,
+        random_state=42
+    )
+    model.fit(X_train, Y_train)
+    return model
 
-model=RandomForestRegressor(n_estimators=100,random_state=42)
-
-model.fit(X_train,Y_train)
+model = train_model()
 
 st.title("Real-Estate House Price Prediction")
 st.subheader("choose your options")
