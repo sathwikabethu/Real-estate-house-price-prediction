@@ -57,20 +57,3 @@ d=gated_community.transform([gated_community1])[0]
 if(st.button("submit")):
     pred=model.predict([[a,b,bhk1,bathrooms1,balconies1,area_sqft1,age_years1,c,parking1,floor1,total_floors1,d,distance_to_metro_km1]])
     st.write("pred amount",pred)
-
-print(df.info())
-# 0   property_id           20000 non-null  object 
-#  1   area_name             20000 non-null  object 
-#  2   property_type         20000 non-null  object 
-#  3   bhk                   20000 non-null  int64  
-#  4   bathrooms             20000 non-null  int64  
-#  5   balconies             20000 non-null  int64  
-#  6   area_sqft             20000 non-null  int64  
-#  7   age_years             20000 non-null  int64  
-#  8   furnishing            20000 non-null  object 
-#  9   parking               20000 non-null  int64  
-#  10  floor                 20000 non-null  int64  
-#  11  total_floors          20000 non-null  int64  
-#  12  gated_community       20000 non-null  object 
-#  13  distance_to_metro_km  20000 non-null  float64
-#  14  price_inr             20000 non-null  int64 
